@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Registered Users{% endblock %}
+
+{% block content %}
+<div class="users-header">
+    <h1>Registered Users</h1>
+    <a href="{{ url_for('index') }}">← Back to registration form</a>
+</div>
+
+{% if users %}
+    {% for user in users %}
+    <div class="user-card">
+        <h3>{{ user.name }}</h3>
+        <div class="user-details">
+            <div>Name: <span>{{ user.name }}</span></div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="form-card">
+        <p style="color: var(--text-secondary);">No users registered yet. <a href="{{ url_for('index') }}" style="color: var(--accent);">Add the first one</a>.</p>
+    </div>
+{% endif %}
+{% endblock %}
